@@ -508,6 +508,15 @@
       "imageUrl": "https://drpc.org/_next/static/media/dRPC_fullcollor_white.0c615983.svg",
       "twitterXUrl": "https://x.com/drpcorg",
       "discordURL": "https://discord.gg/dcVQZxWM8r"
+    },
+    {
+      "key": "solidrpc",
+      "name": "SolidRPC",
+      "url": "https://solidrpc.io",
+      "description": "SolidRPC provides managed HTTPS JSON-RPC access to Fraxtal Mainnet. Developers can read chain data and submit signed transactions with an API key.",
+      "tags": ["Infra"],
+      "imageUrl": "https://solidrpc.io/favicon-512.png",
+      "twitterXUrl": "https://x.com/solidrpc"
     }
   ]
 }
