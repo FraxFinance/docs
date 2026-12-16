@@ -29,13 +29,14 @@ FraxZero supports 5 Frax assets across 20+ blockchain networks:
 
 ## Key Features
 
-### Dual Lockbox System
+### Mint and Burn
 
-FraxZero implements a dual lockbox mechanism that:
+frxUSD and sfrxUSD move between chains by mint and burn: tokens are burned on the source chain and minted on the destination chain. No frxUSD or sfrxUSD is held in a lockbox, and transfers do not change total supply.
 
-- **Unlocks Native Liquidity**: Provides access to native Frax assets on multiple chains
-- **Enhanced Security**: Multiple security layers protect user assets during cross-chain transfers
+- **Native Liability**: frxUSD on every supported chain is a native liability of the issuer, backed by the same reserves
 - **Instant Availability**: Assets are immediately available as native tokens on destination chains
+
+frxETH, sfrxETH, and WFRAX use lockboxes on Fraxtal and Ethereum. See [Crosschain Overview](/protocol/crosschain/overview) for each asset's setup.
 
 ### Flexible Security Model
 
