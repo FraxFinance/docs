@@ -208,7 +208,18 @@ IERC20(feeToken).approve(oft, feeInToken);
 IOFT(oft).send(sendParam, fee, payable(msg.sender));
 ```
 
-If the user's fee token is frxUSD, approve `amount + feeInToken` in a single call. A DEX-routed fee can move between quote and send, so leave a small buffer on the fee approval.
+If the user's fee token is frxUSD, approve `amount + feeInToken` in a single call. A DEX-routed fee can move between quote and send, so leave a small buffer on the fee approval. Put that buffer on the approval only, never on `fee.nativeFee`: see [Fee Refunds](#fee-refunds).
+
+### Fee Refunds
+
+The endpoint prices a send when the transaction executes and refunds any surplus over that price to the `_refundAddress` passed to `send()`. **The refund is paid in `LZEndpointDollar` (LZD), not in the fee token that was debited.** Frax contracts wrap exactly `fee.nativeFee`, so a surplus exists only when the `fee` passed to `send()` is higher than the endpoint's price at execution.
+
+- **Pass the freshest quote, unmodified.** The fee prices destination gas, so it moves from block to block. Padding `fee.nativeFee` guarantees LZD change, and passing less than the current price reverts the send. A buffer belongs on the fee-token approval only.
+- **Use a refund address that can hold LZD.** An EOA is fine. A contract must be able to transfer LZD as an ERC-20 or call `unwrap` on it, otherwise the change is stranded there.
+- **Redeeming LZD.** `LZEndpointDollar.unwrap(whitelistedToken, to, amount)` returns the [whitelisted fee token](#stablecoin-denominated-gas) the caller names, never the token originally paid: a fee paid in frxUSD was swapped into a whitelisted token before it was wrapped, and the surplus comes back as that intermediate. LZD is backed as a basket, so pick a token it holds enough of.
+- **Swap headroom is not a refund.** On the DEX-routed path the contract pulls `quoteUserTokenFee` (the quote plus headroom) and returns whatever the swap does not consume in the fee token, within the same transaction. Only LZD change leaves the transaction in a different token.
+
+`RemoteHopV201Tempo` and `TempoFeeInclusiveWrapper` quote and send within one transaction with themselves as refund address, so their surplus is always zero and nothing is held back from the caller.
 
 ### Sending Beyond Fraxtal (HopV2)
 
@@ -258,7 +269,7 @@ IWrapper(wrapper).sendOFTFeeInclusive(oft, dstEid, recipient, budget, minNetAmou
 
 | Function | Description |
 |----------|-------------|
-| `send()` | Bridge tokens; reverts on `msg.value`, pulls the fee via ERC-20 approval |
+| `send()` | Bridge tokens; reverts on `msg.value`, pulls the fee via ERC-20 approval; any fee surplus is refunded to `_refundAddress` in `LZEndpointDollar` |
 | `quoteSend()` | Fee in `LZEndpointDollar` units; reverts if the caller's fee token has no swap path |
 | `quoteUserTokenFee(token, endpointFee)` | Convert an endpoint fee into `token` units |
 | `nativeToken()` | The `LZEndpointDollar` address |
@@ -291,7 +302,7 @@ IWrapper(wrapper).sendOFTFeeInclusive(oft, dstEid, recipient, budget, minNetAmou
 
 | Function | Description |
 |----------|-------------|
-| `sendOFT()` | Bridge via Fraxtal to any mesh chain; no `msg.value` |
+| `sendOFT()` | Bridge via Fraxtal to any mesh chain; no `msg.value`; quotes and sends in one transaction, so no fee surplus arises |
 | `quote()` | Fee in `LZEndpointDollar` units |
 | `quoteStatic(..., userToken)` | Fee in `userToken` units |
 | `approvedOft(address)` | Whether an OFT can be routed (all five Frax OFTs are approved) |
