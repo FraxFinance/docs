@@ -433,7 +433,7 @@ async function processDepositAndMintFrxUSD(fraxnetDepositAddress, nativeFee) {
 
 ### 7. Process the frxUSD Deposit and Redeem for USDC
 
-Call `processRedemption` on the FraxNet contract to convert the deposited frxUSD to USDC 1:1. The FraxNet contract then burns the USDC on Ethereum mainnet via Circle's CCTP V2 so it can be minted on Base mainnet. If the redemption has already been processed, the function returns the transaction that processed it:
+Call `processRedemption` on the FraxNet contract to convert the deposited frxUSD to USDC. The USDC is paid 1:1 while the USDC custodian has enough USDC. Above that, the rest of the redemption is routed through the RWA redeemer, which charges its redeem fee. The FraxNet contract then burns the USDC on Ethereum mainnet via Circle's CCTP V2 so it can be minted on Base mainnet. If the redemption has already been processed, the function returns the transaction that processed it:
 
 ```javascript
 async function processRedemptionAndRedeemForUsdc(fraxnetDepositAddress, fromBlock) {
@@ -476,8 +476,8 @@ async function processRedemptionAndRedeemForUsdc(fraxnetDepositAddress, fromBloc
         {
           inputs: [{ internalType: 'uint256', name: 'amount', type: 'uint256' }],
           name: 'processRedemption',
-          outputs: [],
-          stateMutability: 'nonpayable',
+          outputs: [{ internalType: 'uint256', name: 'usdcOut', type: 'uint256' }],
+          stateMutability: 'payable',
           type: 'function',
         },
       ],
@@ -915,8 +915,8 @@ async function processRedemptionAndRedeemForUsdc(fraxnetDepositAddress, fromBloc
         {
           inputs: [{ internalType: 'uint256', name: 'amount', type: 'uint256' }],
           name: 'processRedemption',
-          outputs: [],
-          stateMutability: 'nonpayable',
+          outputs: [{ internalType: 'uint256', name: 'usdcOut', type: 'uint256' }],
+          stateMutability: 'payable',
           type: 'function',
         },
       ],

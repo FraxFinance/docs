@@ -1,17 +1,17 @@
 ---
-∂title: FrxUSDCustodian
+title: FrxUSDCustodian
 lang: en-US
------------
+---
 
 # FrxUSDCustodian
 
 ## Overview
 
-`FrxUSDCustodian` is a **non-custodial mint/redeem contract** designed to maintain a 1:1 backing between `frxUSD` and a corresponding real-world asset (RWA) token or stablecoin, such as USDC, USDB, or USTB. It operates as an [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626)-style vault but with added Frax-specific functionality and governance features.
+`FrxUSDCustodian` is a **mint/redeem contract that holds reserves** to maintain a 1:1 backing between `frxUSD` and a corresponding real-world asset (RWA) token or stablecoin, such as USDC, USDB, or USTB. It operates as an [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626)-style vault but with added Frax-specific functionality and governance features.
 
 Each instance of this contract holds reserves of a specific custodian token and allows users to deposit it to mint `frxUSD` or redeem `frxUSD` to withdraw the custodian token, subject to mint/redeem caps and fees.
 
-It is designed to support regulatory compliance (e.g. with [Genius Act](https://www.coindesk.com/policy/2024/03/07/us-treasury-releases-guidance-on-stablecoin-backing-rules/)) and can shuffle excess tokens into yield-bearing RWA issuers.
+It is designed to support regulatory compliance (e.g. with the [GENIUS Act](https://www.congress.gov/bill/119th-congress/senate-bill/1582)) and can shuffle excess tokens into yield-bearing RWA issuers.
 
 ## Key Features
 
@@ -122,8 +122,8 @@ function shuffleToRwa(uint256 amount, uint256 minAmountRwaOut) public;
 
 Each `FrxUSDCustodian` contract is paired 1:1 with a specific backing asset. Examples:
 
-* [`frxUSD-USDC Custodian`](#) holds USDC
-* [`frxUSD-USDB Custodian`](#) holds USDB
+* [`frxUSD-USDC Custodian`](https://etherscan.io/address/0x4F95C5bA0C7c69FB2f9340E190cCeE890B3bd87c) mints and redeems frxUSD against USDC
+* [`frxUSD-USDB Custodian`](https://etherscan.io/address/0xFE2Ea8dE262d956e852F12DE108fda57171a0a29) mints and redeems frxUSD against USDB
 
 Together, they allow `frxUSD` to be dynamically minted and redeemed against multiple real-world backed assets, while ensuring compliance, solvency, and flexibility for revenue-generating strategies.
 

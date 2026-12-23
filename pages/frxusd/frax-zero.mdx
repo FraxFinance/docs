@@ -31,7 +31,7 @@ FraxZero supports 5 Frax assets across 20+ blockchain networks:
 
 ### Mint and Burn
 
-frxUSD and sfrxUSD move between chains by mint and burn: tokens are burned on the source chain and minted on the destination chain. No frxUSD or sfrxUSD is held in a lockbox, and transfers do not change total supply.
+frxUSD and sfrxUSD move between chains by mint and burn: tokens are burned on the source chain and minted on the destination chain. The Fraxtal and Ethereum adapters (listed as lockboxes in the [address tables](/protocol/crosschain/addresses#lockboxes)) also mint and burn, so they hold no frxUSD or sfrxUSD, and transfers do not change total supply.
 
 - **Native Liability**: frxUSD on every supported chain is a native liability of the issuer, backed by the same reserves
 - **Instant Availability**: Assets are immediately available as native tokens on destination chains
@@ -40,7 +40,7 @@ frxETH, sfrxETH, and WFRAX use lockboxes on Fraxtal and Ethereum. See [Crosschai
 
 ### Flexible Security Model
 
-Every transfer must be verified by **five required Decentralized Verification Networks (DVNs)**: LayerZero Labs, Horizen, Nethermind, Canary, and Frax. Somnia transfers use four, because Canary does not operate on Somnia.
+Every transfer must be verified by **five required Decentralized Verification Networks (DVNs)**: LayerZero Labs, Horizen, Twinstake, Canary, and Frax. Somnia transfers use four, because Canary does not operate on Somnia.
 
 - **Frax Team-Run DVN**: Direct oversight from Frax's security team, as one of the required DVNs
 - **Multi-Party Validation**: Every required DVN must verify a transfer, so no single network can approve one on its own
@@ -59,7 +59,6 @@ FraxZero enables seamless asset swapping across chains with:
 
 - **Liquidity Access**: Tap into Fraxtal's deep liquidity from [any supported chain](/frxusd/fraxzero-supported-networks)
 - **1:1 Transfers**: Transfers between chains are always 1:1
-- **Faster Execution**: Transfers are faster than traditional cross-chain transfers such as Circle's CCTP
 
 ### For Developers
 

@@ -5,7 +5,7 @@ lang: en-US
 
 # frxUSD on Tempo
 
-frxUSD is the first stablecoin to implement Tempo's [TIP-20 standard](https://docs.tempo.xyz/protocol/tip20/overview) with full support for **stablecoin-denominated gas payments** and **cross-chain supply tracking**.
+frxUSD implements Tempo's [TIP-20 standard](https://docs.tempo.xyz/protocol/tip20/overview) with full support for **stablecoin-denominated gas payments** and **cross-chain supply tracking**.
 
 Tempo is a Frax Mesh spoke in the Fraxtal hub model. All five Frax assets (frxUSD, sfrxUSD, frxETH, sfrxETH, WFRAX) are live and wired to Fraxtal, and HopV2 relays Tempo to every other mesh chain through Fraxtal.
 
@@ -43,7 +43,8 @@ Tempo has no native gas token. Its LayerZero endpoint is `EndpointV2Alt`, which 
 | TIP-403 Policy ID | `5` |
 | `RemoteHopV201Tempo` (Proxy) | [`0x0000006D38568b00B457580b734e0076C62de659`](https://explore.tempo.xyz/address/0x0000006D38568b00B457580b734e0076C62de659) |
 | `RemoteAdmin` | [`0x05b4a311Aac6658C0FA1e0247Be898aae8a8581f`](https://explore.tempo.xyz/address/0x05b4a311Aac6658C0FA1e0247Be898aae8a8581f) |
-| `TempoFeeInclusiveWrapper` | [`0x4877c528468a64FD5Fba87dDefd517dca72814a3`](https://explore.tempo.xyz/address/0x4877c528468a64FD5Fba87dDefd517dca72814a3) |
+| `RemoteMintRedeemHopTempo` | [`0xDCe111dBBc88BF5D826B4dF5105010EA77db73cB`](https://explore.tempo.xyz/address/0xDCe111dBBc88BF5D826B4dF5105010EA77db73cB) |
+| `TempoFeeInclusiveWrapper` | [`0x2cfcA4A7ecE48860bfb78B7BD7Bd8CC9Ef75DaA3`](https://explore.tempo.xyz/address/0x2cfcA4A7ecE48860bfb78B7BD7Bd8CC9Ef75DaA3) |
 
 All OFTs and the hop share their addresses with Celo, Robinhood, and Somnia (deterministic `0x000000...` deployment); see [Addresses](./addresses) for the full crosschain matrix.
 
@@ -96,11 +97,11 @@ An FPI OFT also exists at `0x00000000bC4aEF4bA6363a437455Cb1af19e2aEb`, but it i
 - Fraxtal is the hub chain for Tempo.
 - `Tempo -> Fraxtal` and `Fraxtal -> Tempo` are direct OFT routes for all five assets.
 - `Tempo -> any other mesh chain` relays through Fraxtal with HopV2 (`RemoteHopV201Tempo` on Tempo, `FraxtalHopV2` at `0x00000000e18aFc20Afe54d4B2C8688bB60c06B36` on Fraxtal).
-- Cross-chain stake/unstake and mint/redeem hops are **not available** on Tempo. Those hops pay fees in native `msg.value`, which `EndpointV2Alt` does not support.
+- Cross-chain stake/unstake (frxUSD to sfrxUSD and back, through Fraxtal) uses `RemoteMintRedeemHopTempo`. It takes no `msg.value` and charges the fee in a Tempo stablecoin: quote with `quoteUserTokenFee(oft, to, amount, feeToken)`, approve the bridged token and the fee token, then call `mintRedeem(oft, amount, feeToken, maxFeeTokenAmount)`. The two-argument `mintRedeem(oft, amount)` reverts with `FeeCapRequired` on Tempo. The tokens always return to the caller. See the [fraxtal-lz-hop README](https://github.com/FraxFinance/fraxtal-lz-hop#mintredeemhop-on-tempo).
 
 ## LayerZero Configuration
 
-The Tempo ↔ Fraxtal pathway uses the same five required DVNs as the rest of the mesh (LayerZero Labs, Horizen, Nethermind, Canary, Frax). Two settings are specific to Tempo (see [Configuration](./configuration) for the full mesh settings):
+The Tempo ↔ Fraxtal pathway uses the same five required DVNs as the rest of the mesh (LayerZero Labs, Horizen, Twinstake, Canary, Frax). Two settings are specific to Tempo (see [Configuration](./configuration) for the full mesh settings):
 
 | Setting | Tempo | Most other chains |
 | :------ | :---- | :---------------- |
@@ -116,7 +117,7 @@ Deliveries on Tempo use more gas than on other EVM chains, so Frax enforces a hi
 Users pay bridge fees in their preferred Tempo stablecoin. The OFTs and the hop automatically:
 
 1. Resolve the caller's fee token via `TIP_FEE_MANAGER.userTokens(caller)`, falling back to PATH_USD when none is set.
-2. If that token is on the `LZEndpointDollar` whitelist (currently PATH_USD, USDC.e and USDT0), pull the fee in that token and wrap it directly.
+2. If that token is on the `LZEndpointDollar` whitelist (PATH_USD, USDC.e, USDT0 and OUSD; `getWhitelistedTokens()` on `LZEndpointDollar` returns the current list), pull the fee in that token and wrap it directly.
 3. Otherwise (frxUSD included), swap it through `STABLECOIN_DEX` into whichever whitelisted token is cheapest to buy, then wrap.
 
 **Users never need a native gas token to bridge.** If no whitelisted token can be bought with the caller's fee token, quoting and sending revert with `NoSwappableWhitelistedToken`.
@@ -126,6 +127,7 @@ Users pay bridge fees in their preferred Tempo stablecoin. The OFTs and the hop 
 | PATH_USD | `0x20C0000000000000000000000000000000000000` |
 | USDC.e | `0x20C000000000000000000000b9537d11c60E8b50` |
 | USDT0 | `0x20C00000000000000000000014f22CA97301EB73` |
+| OUSD | `0x20c0000000000000000000006a37DA5C996874BE` |
 
 ### Cross-Chain Supply Tracking
 
@@ -233,14 +235,14 @@ if (feeToken != frxUSD) IERC20(feeToken).approve(hop, feeInToken);
 IRemoteHopV201Tempo(hop).sendOFT(oft, dstEid, recipient, amount, 0, "");
 ```
 
-Check that `recipient` is not zero before calling: a zero recipient is accepted on Tempo and the funds can only be recovered by governance on the destination.
+A zero `recipient` reverts with `ZeroRecipient()`.
 
 ### Fee-Inclusive frxUSD Bridging
 
 `TempoFeeInclusiveWrapper` lets an integrator bridge frxUSD with a **single approval** of frxUSD. The fee is quoted in frxUSD, deducted from the caller's budget, and only the net remainder is bridged. It is immutable, ownerless, and supports frxUSD plain transfers only; compose data is rejected.
 
 ```solidity
-address wrapper = 0x4877c528468a64FD5Fba87dDefd517dca72814a3;
+address wrapper = 0x2cfcA4A7ecE48860bfb78B7BD7Bd8CC9Ef75DaA3;
 
 // Preview: feeToken is frxUSD, netAmount is what will be bridged
 (address feeToken, uint256 feeAmount, uint256 netAmount) =
@@ -338,4 +340,4 @@ event PolicyIdSet(uint64 indexed policyId);
 - [RemoteHopV201Tempo](https://github.com/FraxFinance/hop-v2/blob/master/src/contracts/hop/RemoteHopV201Tempo.sol)
 - [HopV201Tempo](https://github.com/FraxFinance/hop-v2/blob/master/src/contracts/hop/HopV201Tempo.sol)
 - [TempoGasTokenBase](https://github.com/FraxFinance/hop-v2/blob/master/src/contracts/base/TempoGasTokenBase.sol)
-- [TempoFeeInclusiveWrapper (verified source)](https://contracts.tempo.xyz/v2/contract/4217/0x4877c528468a64FD5Fba87dDefd517dca72814a3)
+- [TempoFeeInclusiveWrapper (verified source)](https://contracts.tempo.xyz/v2/contract/4217/0x2cfcA4A7ecE48860bfb78B7BD7Bd8CC9Ef75DaA3)

@@ -7,11 +7,11 @@ lang: en-US
 
 *Full version of legacy Frax Protocol docs are currently available on [docs.frax.finance](https://docs.frax.finance)*
 
-Frax currently issues 3 stablecoins: frxUSD, FPI, and frxETH, along with numerous other non-stablecoin tokens. There are also multiple contract groups or "subprotocols" within it that integrate these tokens to provide utility and stability. Core concepts to understand the unified Frax Finance ecosystem include:
+Frax currently issues 2 stablecoins: frxUSD and frxETH, along with numerous other non-stablecoin tokens. There are also multiple contract groups or "subprotocols" within it that integrate these tokens to provide utility and stability. Core concepts to understand the unified Frax Finance ecosystem include:
 
 ### Stablecoins
 - **frxUSD** – a USD pegged asset.
-- **FPI** – The Frax Price Index (FPI) stablecoin, the first stablecoin pegged to a basket of consumer goods creating its own unit of account separate from any nation state denominated money.
+- **FPI** – The Frax Price Index (FPI) stablecoin, pegged to a basket of consumer goods. FPI has been wound down per [FIP-448](https://gov.frax.finance/t/fip-448-wind-down-the-frax-price-index-fpi-system/3861): its reference price is frozen and new minting is disabled.
 - **frxETH** – a Liquid Staking Derivative (LSD) token pegged to ETH, and intended for use as a replacement for WETH in smart contracts. sfrxETH is the complementary ERC4626 token that accrues value from ETH staking rewards, MEV, etc.
 frxETH V2 allows anonymous validator pools that can use escrowed exit messages as collateral to borrow additional ETH.
 ### Subprotocols
@@ -24,7 +24,7 @@ frxETH V2 allows anonymous validator pools that can use escrowed exit messages a
 - **Frax Bonds (FXB)** – Zero coupon bond-like tokens auctioned at below 1 LFRAX, but exchangeable for 1 LFRAX upon maturity. Used to help lock LFRAX liquidity and stabilize the LFRAX peg.
 - **Staked Frax USD (sfrxUSD)** – ERC4626 staking vault that distributes part of the Frax Protocol yield weekly to stakers. Denominated in frxUSD stablecoins.
 - **Frax (prev. FXS)** – The base-layer scarce commodity asset for the entire Frax ecosystem of smart contracts. It accrues fees, revenue, and excess collateral value. and it is being used as Fraxtal gas token.
-- **veFRAX** – Users lock Frax (prev. FXS) for a variable amount of time and receive voting power and farming weight boosts. Inspired by Curve's veCRV.
+- **veFRAX** – Users lock Frax (prev. FXS) for a variable amount of time and receive voting power and up to 10% of eligible net protocol revenue per [FIP-441](https://gov.frax.finance/t/fip-441-frax-1-token-1-mission-1-vision/3826). Inspired by Curve's veCRV.
 
 ## Links
 - Frax Website: https://frax.com

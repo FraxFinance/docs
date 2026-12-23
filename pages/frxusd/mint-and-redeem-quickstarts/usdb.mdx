@@ -115,9 +115,9 @@ const MINT_AMOUNT = 10_000_000n; // 10 USDB
 const REDEEM_AMOUNT = 10_000_000_000_000_000_000n; // 10 frxUSD
 ```
 
-### 2. Set up wallet client
+### 2. Set up wallet and public clients
 
-The **wallet client** configures the appropriate network settings using `viem`. In this example, the script will be minting and redeeming frxUSD with **USDB** on **Ethereum mainnet**.
+The **wallet client** configures the appropriate network settings using `viem`. In this example, the script will be minting and redeeming frxUSD with **USDB** on **Ethereum mainnet**. The **public client** reads contract state, such as how much frxUSD the custodian can redeem for you.
 
 ```javascript
 // Set up a wallet client on the source chain
@@ -125,6 +125,12 @@ const ethereumClient = createWalletClient({
   chain: mainnet,
   transport: http(),
   account,
+});
+
+// Public client, used to read contract state
+const ethereumPublicClient = createPublicClient({
+  chain: mainnet,
+  transport: http(),
 });
 ```
 
@@ -224,6 +230,32 @@ async function mintFrxusdWithUsdb() {
 
 After approving frxUSD, redeem by calling the Mint & Redeem contract's `redeem` to receive USDB.
 
+**Note:** Redemptions are paid from the custodian's USDB balance. If the custodian holds less USDB than your redemption needs, `redeem` reverts. Before redeeming, read the custodian's `maxRedeem` for your address: it returns the most frxUSD you can redeem right now, which is the lower of your frxUSD balance and what the custodian's USDB balance can cover.
+
+```javascript
+async function checkRedeemable() {
+  const maxRedeemable = await ethereumPublicClient.readContract({
+    address: ETHEREUM_MAINNET_FRXUSD_MINT_AND_REDEEM_USDB_CUSTODIAN,
+    abi: [
+      {
+        type: 'function',
+        name: 'maxRedeem',
+        stateMutability: 'view',
+        inputs: [{ name: '_owner', type: 'address' }],
+        outputs: [{ name: '_maxSharesIn', type: 'uint256' }],
+      },
+    ],
+    functionName: 'maxRedeem',
+    args: [account.address],
+  });
+  if (maxRedeemable < REDEEM_AMOUNT) {
+    throw new Error(
+      `You can redeem at most ${maxRedeemable} frxUSD (in wei) right now. Lower REDEEM_AMOUNT or try again later.`,
+    );
+  }
+}
+```
+
 ```javascript
 async function redeemFrxusdForUsdb() {
   console.log('Redeeming frxUSD for USDB...');
@@ -251,7 +283,7 @@ async function redeemFrxusdForUsdb() {
 }
 ```
 
-- Call `await approveFrxusdForRedeem()` first, then `await redeemFrxusdForUsdb()`.
+- Call `await checkRedeemable()` first, then `await approveFrxusdForRedeem()`, then `await redeemFrxusdForUsdb()`.
 
 ## Build the script
 
@@ -264,7 +296,13 @@ Create a `mint-and-redeem.js` in your project directory and paste the following.
 ```javascript
 // ============ Setup (imports, account, client) ============
 import 'dotenv/config';
-import { createWalletClient, http, encodeFunctionData, nonceManager } from 'viem';
+import {
+  createPublicClient,
+  createWalletClient,
+  http,
+  encodeFunctionData,
+  nonceManager,
+} from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { mainnet } from 'viem/chains';
 
@@ -291,6 +329,12 @@ const ethereumClient = createWalletClient({
   chain: mainnet,
   transport: http(),
   account,
+});
+
+// Public client, used to read contract state
+const ethereumPublicClient = createPublicClient({
+  chain: mainnet,
+  transport: http(),
 });
 
 // ============ Helpers ============
@@ -396,6 +440,29 @@ async function redeemFrxusdForUsdb() {
   console.log(`Redeem Tx: ${txHash}`);
 }
 
+// 5) Check that the custodian can pay out the redemption
+async function checkRedeemable() {
+  const maxRedeemable = await ethereumPublicClient.readContract({
+    address: ETHEREUM_MAINNET_FRXUSD_MINT_AND_REDEEM_USDB_CUSTODIAN,
+    abi: [
+      {
+        type: 'function',
+        name: 'maxRedeem',
+        stateMutability: 'view',
+        inputs: [{ name: '_owner', type: 'address' }],
+        outputs: [{ name: '_maxSharesIn', type: 'uint256' }],
+      },
+    ],
+    functionName: 'maxRedeem',
+    args: [account.address],
+  });
+  if (maxRedeemable < REDEEM_AMOUNT) {
+    throw new Error(
+      `You can redeem at most ${maxRedeemable} frxUSD (in wei) right now. Lower REDEEM_AMOUNT or try again later.`,
+    );
+  }
+}
+
 // ============ Main ============
 async function main() {
   const command = process.argv[2];
@@ -406,7 +473,8 @@ async function main() {
       await mintFrxusdWithUsdb();
       break;
     case 'redeem-for-usdb':
-      console.log('Running redeem with USDB...');
+      console.log('Running redeem for USDB...');
+      await checkRedeemable();
       await approveFrxusdForRedeem();
       await redeemFrxusdForUsdb();
       break;

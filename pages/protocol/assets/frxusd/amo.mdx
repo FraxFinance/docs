@@ -13,7 +13,7 @@ _The Interface Contracts Between frxUSD Stablecoins and Subprotocols_
 
 ### **Curve AMO**
 
-The Curve AMO mints FRAX stablecoins in select Curve pools approved by governance. The AMO also withdraws FRAX and burns supply to keep the exchange rate of each Curve pool in a tight range based on the USD price of FRAX by the reference oracles.
+The Curve AMO, which minted FRAX stablecoins into select Curve pools approved by governance, has been wound down. Its contract now runs a recovery implementation (`ConvexAMO_V1_Recoverer`).
 
 The Curve AMO contract address is [`0x49ee75278820f409ecd67063D8D717B38d66bd71`](https://etherscan.io/address/0x49ee75278820f409ecd67063D8D717B38d66bd71)
 
@@ -57,7 +57,7 @@ Fraxtal - Fraxlend AMO V3: [`0x58C433482d74ABd15f4f8E7201DC4004c06CB611`](https:
 
 ### **Fraxswap TWAMM AMO**
 
-The Fraxswap TWAMM AMO loads [time-weighted average market maker orders](https://docs.frax.finance/fraxswap/technical-specifications#time-weighted-average-market-maker-twamm) into the Fraxswap AMM to buy or sell collateral over a long period of time. This allows for expanding of the FRAX balance sheet by buying collateral with FRAX stablecoins or contracting the supply of FRAX by selling balance sheet assets through TWAMM orders. The AMO can also be used to repurchase FXS tokens with protocol revenue/fees.
+The Fraxswap TWAMM AMO loads [time-weighted average market maker orders](https://docs.frax.finance/fraxswap/technical-specifications#time-weighted-average-market-maker-twamm) into the Fraxswap AMM to buy or sell collateral over a long period of time. This allows for expanding of the FRAX balance sheet by buying collateral with FRAX stablecoins or contracting the supply of FRAX by selling balance sheet assets through TWAMM orders. The AMO can also be used to repurchase FRAX (prev. FXS) tokens with protocol revenue/fees.
 
 The Fraxswap TWAMM AMO contract address is [`0x629C473e0E698FD101496E5fbDA4bcB58DA78dC4`](https://etherscan.io/address/0x629C473e0E698FD101496E5fbDA4bcB58DA78dC4)
 
@@ -65,13 +65,13 @@ The Fraxswap TWAMM AMO contract address is [`0x629C473e0E698FD101496E5fbDA4bcB58
 
 The FRAX Bonds AMO provides the FRAX ecosystem an ability to sell FRAX "bonds" at a discounted rate to the market through FRAX governance. Each unit of FRAX bond (also called FXB) is equal to one unit of locked FRAX, and at a pre-determined date the owner of the FXB is able to burn their FXB and receive their equal unit of FRAX.
 
-Through the FXB AMO, the Frax team auctions off FXBs to the public. The FRAX received by the AMO is then sent to FinresPBC.
+Through the FXB AMO, the Frax team auctions off FXBs to the public. The FRAX received by the AMO is managed by Frax Inc, which handles reserve management under [FIP-432](https://gov.frax.finance/t/fip-432-transfer-of-compliance-collateral-management-of-frxusd-to-frax-inc/3748).
 
-Technical specifications such as interface and access control can be found on [Github](https://github.com/fraxfinance/frax-bonds-amo).
+Technical specifications such as interface and access control can be found on [Github](https://github.com/FraxFinance/frax-bonds).
 
 Ethereum Mainnet FXB AMO: [`0x452420df4AC1e3db5429b5FD629f3047482C543C`](https://etherscan.io/address/0x452420df4ac1e3db5429b5fd629f3047482c543c)
 
-Fraxtal FXB AMO: [`0xE6ed07952dC9993DD52c6d991Fa809C00eBE58a3`](https://fraxscan.io/address/0xE6ed07952dC9993DD52c6d991Fa809C00eBE58a3)
+Fraxtal FXB AMO: [`0xE6ed07952dC9993DD52c6d991Fa809C00eBE58a3`](https://fraxscan.com/address/0xE6ed07952dC9993DD52c6d991Fa809C00eBE58a3)
 
 ### **Miscellaneous**
 
