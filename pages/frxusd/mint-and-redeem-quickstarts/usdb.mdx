@@ -473,7 +473,7 @@ async function main() {
       await mintFrxusdWithUsdb();
       break;
     case 'redeem-for-usdb':
-      console.log('Running redeem with USDB...');
+      console.log('Running redeem for USDB...');
       await checkRedeemable();
       await approveFrxusdForRedeem();
       await redeemFrxusdForUsdb();

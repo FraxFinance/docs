@@ -92,15 +92,15 @@ Summary of all CCTP relay jobs and their statuses. No parameters required.
   "failed_jobs": [
     {
       "job_id": "0x...",
-      "dest_domain": 1,
+      "dest_domain": "1",
       "error": "receiveMessage submission failed: ...",
-      "created_at": 1709729600
+      "created_at": "1709729600"
     }
   ]
 }
 ```
 
-`failed_jobs` lists jobs in the `failed` status, each with the `error` that stopped it.
+`failed_jobs` lists jobs in the `failed` status, each with the `error` that stopped it. In `failed_jobs`, `dest_domain` and `created_at` are returned as strings.
 
 ---
 
