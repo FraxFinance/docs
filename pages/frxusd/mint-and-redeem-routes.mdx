@@ -87,6 +87,8 @@ Below are the supported chains you can receive newly minted frxUSD on:
 | **Avalanche**     | 30106   |
 | **Base**          | 30184   |
 | **BSC**           | 30102   |
+| **Celo**          | 30125   |
+| **Hyperliquid**   | 30367   |
 | **Ink**           | 30339   |
 | **Katana**        | 30375   |
 | **Linea**         | 30183   |
@@ -102,6 +104,7 @@ Below are the supported chains you can receive newly minted frxUSD on:
 | **Stable**        | 30396   |
 | **Tempo**         | 30410   |
 | **Unichain**      | 30320   |
+| **Worldchain**    | 30319   |
 | **XLayer**        | 30274   |
 | **zkSync**        | 30165   |
 
@@ -126,9 +129,15 @@ Below are the supported chains you can receive USDC on via [Circle's CCTP V2](ht
 | **Unichain**    | 10         |
 | **Linea**       | 11         |
 | **Sonic**       | 13         |
+| **Worldchain**  | 14         |
+| **Monad**       | 15         |
 | **Sei**         | 16         |
+| **Hyperliquid** | 19         |
 | **Ink**         | 21         |
 | **Plume**       | 22         |
+| **XLayer**      | 37         |
+
+**Note:** Somnia (`30380`) is also supported for redemptions, but not through CCTP. The USDC is sent through Stargate's USDC pool on Ethereum and arrives on Somnia as Stargate's bridged USDC (USDC.e). Pass the Stargate fee as `msg.value` when calling `processRedemption`.
 
 ### Solana recipients
 

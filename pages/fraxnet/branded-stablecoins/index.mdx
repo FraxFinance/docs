@@ -50,6 +50,8 @@ Branded stablecoins are deployed across 20 EVM chains with uniform contract addr
 | Unichain | 130 | 30320 |
 | World Chain | 480 | 30319 |
 
+**Note:** The contracts remain deployed on Mode and Scroll, but frxUSD's LayerZero support on both chains ended under [FIP-445](https://gov.frax.finance/t/fip-445-discontinue-oft-token-support-on-deprecated-and-inactive-chains/3847). The `CrossChainRouter` cannot send to or from them: `quote` reverts with `Executor_EidNotSupported`.
+
 ## Example: USSD (US Sonic Dollar)
 
 USSD is the first branded stablecoin deployed through this system.
@@ -81,20 +83,25 @@ const frxUsdAddress = "0x..."; // frxUSD on the target chain
 const amount = parseUnits("1000", 18);
 
 // Approve custodian to spend frxUSD
-await walletClient.writeContract({
+const approveHash = await walletClient.writeContract({
   address: frxUsdAddress,
   abi: erc20Abi,
   functionName: "approve",
   args: [custodianAddress, amount],
 });
+await publicClient.waitForTransactionReceipt({ hash: approveHash });
 
-// Deposit frxUSD to mint branded tokens
-const brandedTokensReceived = await walletClient.writeContract({
+// Simulate the deposit to get the amount of branded tokens it mints
+const { request, result: brandedTokensReceived } = await publicClient.simulateContract({
+  account: userAddress,
   address: custodianAddress,
   abi: custodianAbi,
   functionName: "deposit",
   args: [amount, userAddress],
 });
+
+// Deposit frxUSD to mint branded tokens (returns the transaction hash)
+const depositHash = await walletClient.writeContract(request);
 ```
 
 ## Redeeming Example (Solidity)
@@ -127,12 +134,13 @@ const dstEid = 30101; // Ethereum
 const amount = parseUnits("100", 18);
 
 // Approve router to spend branded tokens
-await walletClient.writeContract({
+const approveHash = await walletClient.writeContract({
   address: brandedTokenAddress,
   abi: erc20Abi,
   functionName: "approve",
   args: [routerAddress, amount],
 });
+await publicClient.waitForTransactionReceipt({ hash: approveHash });
 
 // Quote LayerZero fee
 const nativeFee = await publicClient.readContract({

@@ -103,7 +103,7 @@ function computeProxyAddress(
 ) public view returns (address predicted)
 ```
 
-- Computes the deterministic address for a branded stablecoin before deployment.
+- Computes the deterministic CREATE2 address of a branded stablecoin proxy before deployment. The address depends only on `_salt` and the factory address; `_name` and `_symbol` are not used.
 
 ### Admin Functions
 

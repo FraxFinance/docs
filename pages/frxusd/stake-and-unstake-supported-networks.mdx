@@ -42,7 +42,7 @@ The table below provides a comprehensive list of all blockchain networks sfrxUSD
 
 frxUSD stake and unstake operations are available **cross-chain** between the following networks using the Hop method (`MintRedeemHop`). Follow our [Stake & Unstake frxUSD on EVM chains](/frxusd/stake-and-unstake-quickstart-evm-chains) guide to get started.
 
-**Note:** Cross-chain stake and unstake is not available on Tempo, because its LayerZero endpoint does not accept native `msg.value` fees.
+**Note:** The Tempo hop (`RemoteMintRedeemHopTempo`) takes no `msg.value`. It charges the fee in a Tempo stablecoin through `mintRedeem(oft, amount, feeToken, maxFeeTokenAmount)`. See [Tempo](/protocol/crosschain/tempo) before staking or unstaking from Tempo.
 
 | **Mainnet**     | **EID** | **Hop Address**                                                                                                                                         |
 | :-------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -65,6 +65,7 @@ frxUSD stake and unstake operations are available **cross-chain** between the fo
 | **Somnia**      | 30380   | [{<code>0xE9e53734D2b67Ae263089d7a5dE1F5d97ab8cBDD</code>}](https://explorer.somnia.network/address/0xE9e53734D2b67Ae263089d7a5dE1F5d97ab8cBDD)        |
 | **Sonic**       | 30332   | [{<code>0xf6115Bb9b6A4b3660dA409cB7afF1fb773efaD0b</code>}](https://sonicscan.org/address/0xf6115Bb9b6A4b3660dA409cB7afF1fb773efaD0b)                   |
 | **Stable**      | 30396   | [{<code>0xA27eCe4f3108655dCE7d8aD684B780a2163928A1</code>}](https://stablescan.xyz/address/0xA27eCe4f3108655dCE7d8aD684B780a2163928A1)                  |
+| **Tempo**       | 30410   | [{<code>0xDCe111dBBc88BF5D826B4dF5105010EA77db73cB</code>}](https://explore.tempo.xyz/address/0xDCe111dBBc88BF5D826B4dF5105010EA77db73cB)        |
 | **Unichain**    | 30320   | [{<code>0x983aF86c94Fe3963989c22CeeEb6eA8Eac32D263</code>}](https://uniscan.xyz/address/0x983aF86c94Fe3963989c22CeeEb6eA8Eac32D263)                     |
 | **Worldchain**  | 30319   | [{<code>0x111ddab65Af5fF96b674400246699ED40F550De1</code>}](https://worldscan.org/address/0x111ddab65Af5fF96b674400246699ED40F550De1)                   |
 | **XLayer**      | 30274   | [{<code>0x45c6852A5188Ce1905567EA83454329bd4982007</code>}](https://www.oklink.com/x-layer/address/0x45c6852A5188Ce1905567EA83454329bd4982007)          |

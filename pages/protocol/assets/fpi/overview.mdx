@@ -2,12 +2,18 @@
 title: FPI Overview
 lang: en-US
 ---
+import { Callout } from 'nextra/components';
 
 # Overview
+
+<Callout type="warning">
+  FPI has been wound down per [FIP-448](https://gov.frax.finance/t/fip-448-wind-down-the-frax-price-index-fpi-system/3861). The FPI reference price is frozen and no longer tracks CPI, minting of new FPI is disabled, LayerZero support for FPI has ended, and Frax Ferry is the main bridge for FPI. The Ethereum redemption infrastructure remains available, and the FPI balance sheet is merged into the Legacy FRAX (LFRAX) balance sheet.
+</Callout>
+
 *A novel stablecoin pegged to a basket of consumer goods*
 
 ## FPI
-The Frax Price Index (FPI) is the second stablecoin of the Frax Finance ecosystem. FPI is the first stablecoin pegged to a basket of real-world consumer items as defined by the [US CPI-U](https://www.bls.gov/news.release/cpi.t01.htm) average. The FPI stablecoin is intended to keep its price constant to the price of all items within the CPI basket and thus hold its purchasing power with on-chain stability mechanisms. Like the FRAX stablecoin, all FPI assets and market operations are on-chain and use AMO contracts.
+The Frax Price Index (FPI) was the second stablecoin of the Frax Finance ecosystem and the first stablecoin pegged to a basket of real-world consumer items as defined by the [US CPI-U](https://www.bls.gov/news.release/cpi.t01.htm) average. The FPI stablecoin was designed to keep its price constant to the price of all items within the CPI basket and thus hold its purchasing power with on-chain stability mechanisms. Its reference price is now frozen. Like the FRAX stablecoin, all FPI assets and market operations are on-chain and use AMO contracts.
 
 <img
   src="/images/protocol/FPI.png"
@@ -31,13 +37,15 @@ Per the [Frax Singularity Roadmap Part 1](https://gov.frax.finance/t/fip-341-fra
 />
 
 ## Inflation & Peg Calculation
+Under [FIP-448](https://gov.frax.finance/t/fip-448-wind-down-the-frax-price-index-fpi-system/3861) the FPI reference price is frozen at its final value and no longer follows CPI updates. This section describes how the peg was calculated while it was active.
+
 FPI uses the CPI-U unadjusted 12 month inflation rate reported by the US Federal Government: https://www.bls.gov/news.release/cpi.nr0.htm.
 
 The \$1 start date was based on the December 2021 CPI-U result. Thus, the FPI market price after that date should track the same purchasing power of Dec 2021. For example, on October 4 2024, FPI's market price was approximately \$1.11. That means that it takes about \$1.11 of October 4 2024 US Dollars to purchase something that used to cost $1 in December of 2021 (~3.5-4% inflation per year).
 
 A specialized Chainlink oracle commits this data on-chain immediately after it is publicly released. The oracle's reported inflation rate is then applied to the redemption price of FPI stablecoins in the system contract. This redemption price grows per second on-chain (or declines in rare cases of deflation). The peg calculation rate is updated once every 30 days when bls.gov releases their monthly CPI price data.  The contract handling the FPI peg price targeting is the [CPI Tracker Oracle](https://docs.frax.finance/frax-price-index/cpi-tracker-oracle).
 
-Thus, the FPI peg tracks the above 12 month inflation rate and pegs to it at all times from the FPI redemption contract. When buying FPI stablecoins for another asset (such as ETH) the trader is taking the position that CPI purchasing power is growing faster over time than the sold ETH. If selling FPI for ETH, then the trader is taking the position that ETH growth is outpacing the CPI inflation rate of the US Dollar.
+Thus, while active, the FPI peg tracked the above 12 month inflation rate from the FPI redemption contract. When buying FPI stablecoins for another asset (such as ETH) the trader is taking the position that CPI purchasing power is growing faster over time than the sold ETH. If selling FPI for ETH, then the trader is taking the position that ETH growth is outpacing the CPI inflation rate of the US Dollar.
 
 <figure style={{ textAlign: 'center', marginTop: '20px' }}>
   <img
@@ -51,18 +59,18 @@ Thus, the FPI peg tracks the above 12 month inflation rate and pegs to it at all
 </figure>
 
 ## FPI as a Unit of Account
-FPI aims to be the first on-chain stablecoin to have its own unit of account derived from a basket of goods, both crypto and non-crypto. While FPI can be considered an inflation resistant yield asset, its primary motivation is to create a new stablecoin to denominate transactions, value, and debt. Denominating DAO treasuries and measuring revenue in FPI as well as benchmarking performance against an FPI trading pair helps better gauge if value accrual is actively growing against inflation in real terms. It also helps ground on-chain economics to baskets of real world assets.
+FPI aimed to be the first on-chain stablecoin to have its own unit of account derived from a basket of goods, both crypto and non-crypto. While FPI can be considered an inflation resistant yield asset, its primary motivation is to create a new stablecoin to denominate transactions, value, and debt. Denominating DAO treasuries and measuring revenue in FPI as well as benchmarking performance against an FPI trading pair helps better gauge if value accrual is actively growing against inflation in real terms. It also helps ground on-chain economics to baskets of real world assets.
 
-At first, the treasury will be comprised solely of Legacy Frax Dollar (FRAX), but will expand to include other crypto-native assets such as bridged BTC, ETH, and non-crypto consumer goods and services.
+The FPI treasury was held in Legacy Frax Dollar (FRAX). Under FIP-448 it is merged into the Legacy FRAX (LFRAX) balance sheet, and any FPI that remains outstanding becomes a liability of that balance sheet.
 
 ## FPI Stability Mechanism
-FPI uses the same type of AMOs as the Legacy Frax Dollar stablecoin however it is modeled to keep a 100% collateral ratio (CR) at all times. This means that for the collateral ratio to stay at 100% the protocol balance sheet must be growing at least at the rate of CPI inflation. Thus, AMO strategy contracts must earn a yield proportional to CPI otherwise the CR will decrease to below 100%. During times that AMO yield is under the CPI rate, a TWAMM AMO will sell FPIS tokens for Legacy Frax Dollar stablecoins to keep the CR at 100% at all times. The FPIS TWAMMs will be removed when the CR returns to 100%.
+While FPI was active, it used the same type of AMOs as the Legacy Frax Dollar stablecoin and was modeled to keep a 100% collateral ratio (CR). AMO strategy contracts had to earn a yield proportional to CPI, and during times that AMO yield was under the CPI rate, a TWAMM AMO sold FPIS tokens for Legacy Frax Dollar stablecoins to keep the CR at 100%.
 
-Minting of FPI (using Legacy Frax Dollar) and redeeming FPI (to receive Legacy Frax Dollar) can be done at any time for a small fee using the FPI Controller Pool. Users can also buy/sell FPI in various markets such as Curve or Fraxswap.
+Minting of new FPI is disabled. Redeeming FPI (to receive Legacy Frax Dollar) remains available for a small fee using the FPI Controller Pool.
 
 FPI Controller Pool: ```0x2397321b301B80A1C0911d6f9ED4b6033d43cF51```
 
 ## FPI Comptroller Multisig
-The FPI Comptroller multisig collects/deposits surplus/deficit Legacy Frax Dollar from the FPI Controller Pool and is the owner of FPI-related contracts. It also invests in various income streams like Curve/Convex farms and uses the proceeds to help add backing to the FPI peg.
+The FPI Comptroller multisig is the owner of FPI-related contracts.
 
 FPI Comptroller Multisig: ```0x6A7efa964Cf6D9Ab3BC3c47eBdDB853A8853C502```

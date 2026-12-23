@@ -2,17 +2,24 @@
 title: FPI Controller Pool
 lang: en-US
 ---
+import { Callout } from 'nextra/components';
+
 # FPI Controller Pool
+
+<Callout type="warning">
+  FPI has been wound down per [FIP-448](https://gov.frax.finance/t/fip-448-wind-down-the-frax-price-index-fpi-system/3861). The FPI reference price is frozen and no longer tracks CPI, minting of new FPI is disabled, LayerZero support for FPI has ended, and Frax Ferry is the main bridge for FPI. The Ethereum redemption infrastructure remains available, and the FPI balance sheet is merged into the Legacy FRAX (LFRAX) balance sheet.
+</Callout>
+
 ## Description
 The FPI Controller Pool has various helper functions related to FPI and its peg, such as minting and redeeming FPI.
 
 ```FPI Controller Pool```: ```0x2397321b301B80A1C0911d6f9ED4b6033d43cF51```
 
 ## Mint / Redeeming
-Users can mint FPI with Legacy Frax Dollar or redeem FPI for Legacy Frax Dollar. There is a small fee associated with this, initially 0.30%.
+Minting of new FPI is disabled. Redeeming FPI for Legacy Frax Dollar remains available. There is a small fee associated with this, initially 0.30%.
 
 ## twammToPeg
-The twammToPeg function is used by the protocol to introduce market pressure to bring the market price of FPI up (or down) to the target peg price.
+The twammToPeg function was used by the protocol to introduce market pressure to bring the market price of FPI up (or down) to the target peg price while the peg tracked CPI.
 
 ## giveFRAXToAMO / receiveFRAXFromAMO
 The contract can lend Legacy Frax Dollar collateral to various AMOs that earn yield (among other things).

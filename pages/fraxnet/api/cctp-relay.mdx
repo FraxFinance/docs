@@ -78,7 +78,8 @@ Summary of all CCTP relay jobs and their statuses. No parameters required.
     "relaying": 2,
     "complete": 30,
     "already_relayed": 5,
-    "failed": 2
+    "failed": 2,
+    "waiting_for_finality": 0
   },
   "active_jobs": [
     {
@@ -87,9 +88,19 @@ Summary of all CCTP relay jobs and their statuses. No parameters required.
       "dest_domain": 0,
       "created_at": 1709729600
     }
+  ],
+  "failed_jobs": [
+    {
+      "job_id": "0x...",
+      "dest_domain": 1,
+      "error": "receiveMessage submission failed: ...",
+      "created_at": 1709729600
+    }
   ]
 }
 ```
+
+`failed_jobs` lists jobs in the `failed` status, each with the `error` that stopped it.
 
 ---
 
@@ -98,6 +109,7 @@ Summary of all CCTP relay jobs and their statuses. No parameters required.
 | Status | Description |
 | --- | --- |
 | `pending_attestation` | Polling Circle's attestation API for signature |
+| `waiting_for_finality` | Waiting for source chain finality before the attestation is complete |
 | `relaying` | Submitting `receiveMessage()` on the destination chain |
 | `complete` | USDC delivered on destination |
 | `already_relayed` | Message was relayed by another party |

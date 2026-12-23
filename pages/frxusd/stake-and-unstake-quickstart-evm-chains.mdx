@@ -99,9 +99,9 @@ echo "PRIVATE_KEY=your-private-key-here" > .env
 
 This section covers the necessary setup for the staking script, including defining contract addresses for Arbitrum mainnet and configuring the wallet client.
 
-### 1. Replace with your private key and wallet address
+### 1. Replace with your private key
 
-Ensure that this section of the file includes your **private key** for `PRIVATE_KEY` and associated **wallet address** for `DESTINATION_ADDRESS`.
+Ensure that this section of the file includes your **private key** for `PRIVATE_KEY`. The Hop always sends the sfrxUSD or frxUSD back to the wallet that sends the transaction, so the script uses your own address as the recipient.
 
 The script also predefines the **Hop contract address**, the **frxUSD contract address**, the **sfrxUSD contract address**, the **staking amount**, and the **unstaking amount**. These definitions are critical for successfully staking and unstaking frxUSD.
 
@@ -112,9 +112,8 @@ The script also predefines the **Hop contract address**, the **frxUSD contract a
 const PRIVATE_KEY = process.env.PRIVATE_KEY;
 const account = privateKeyToAccount(`0x${PRIVATE_KEY}`, { nonceManager });
 
-// FILL IN THE FOLLOWING VARIABLE
-const DESTINATION_ADDRESS = 'enter-your-recipient-wallet-address-here'; // Recipient address
-const DESTINATION_ADDRESS_BYTES32 = `0x000000000000000000000000${DESTINATION_ADDRESS.slice(2)}`; // Convert to bytes32 format
+// Recipient: the Hop always sends the sfrxUSD or frxUSD back to the sender, so this is your own address
+const RECIPIENT_ADDRESS_BYTES32 = `0x000000000000000000000000${account.address.slice(2)}`; // Convert to bytes32 format
 
 // Hop Contract Address
 const ARBITRUM_MAINNET_HOP_ADDRESS = '0xa46A266dCBf199a71532c76967e200994C5A0D6d';
@@ -149,7 +148,7 @@ const arbitrumPublicClient = createPublicClient({
 
 ## frxUSD staking and unstaking process
 
-The following sections outline the relevant staking and unstaking logic of the sample script. In this example, we are first staking 1 frxUSD on **Arbitrum mainnet** to receive 1 sfrxUSD. Then we are unstaking 1 sfrxUSD on **Arbitrum mainnet** to receive 1 frxUSD back. Follow the steps below to perform the staking and unstaking:
+The following sections outline the relevant staking and unstaking logic of the sample script. In this example, we are first staking 10 frxUSD on **Arbitrum mainnet** to receive sfrxUSD. Then we are unstaking 10 sfrxUSD on **Arbitrum mainnet** to receive frxUSD back. sfrxUSD is not 1:1 with frxUSD: the amount you receive depends on the sfrxUSD vault's share price when the stake or unstake is processed. Follow the steps below to perform the staking and unstaking:
 
 ### 1. Approve frxUSD and sfrxUSD
 
@@ -194,7 +193,7 @@ async function approveSfrxusdForUnstaking() {
 In this step, you call the `quote` function on the RemoteHop contract deployed on **Arbitrum mainnet** to get the native fee amounts required for the staking and unstaking operations. You specify the following parameters:
 
 - **OFT**: The contract address of the frxUSD token being staked or the sfrxUSD token being unstaked
-- **Destination address**: The wallet address that will receive the frxUSD or sfrxUSD (in bytes32 format)
+- **Recipient address**: Your own wallet address (in bytes32 format). The Hop's `mintRedeem` always sends the sfrxUSD or frxUSD back to the sender (`msg.sender`), so quote with the sender's address
 - **Amount**: The amount of frxUSD to stake or the amount of sfrxUSD to unstake (in wei)
 
 The quote function returns the native fee amount required for the staking and unstaking operations.
@@ -230,7 +229,7 @@ async function retrieveQuote(tokenAddress, amount) {
     functionName: 'quote',
     args: [
       tokenAddress,
-      DESTINATION_ADDRESS_BYTES32, // Use bytes32 format
+      RECIPIENT_ADDRESS_BYTES32, // Use bytes32 format
       amount,
     ],
   });
@@ -303,11 +302,8 @@ import { arbitrum } from 'viem/chains';
 const PRIVATE_KEY = process.env.PRIVATE_KEY;
 const account = privateKeyToAccount(`0x${PRIVATE_KEY}`, { nonceManager });
 
-// FILL IN THE FOLLOWING VARIABLE
-const DESTINATION_ADDRESS = 'enter-your-recipient-wallet-address-here'; // Recipient address
-const DESTINATION_ADDRESS_BYTES32 = `0x000000000000000000000000${DESTINATION_ADDRESS.slice(
-  2,
-)}`; // Convert to bytes32 format
+// Recipient: the Hop always sends the sfrxUSD or frxUSD back to the sender, so this is your own address
+const RECIPIENT_ADDRESS_BYTES32 = `0x000000000000000000000000${account.address.slice(2)}`; // Convert to bytes32 format
 
 // Hop Contract Address
 const ARBITRUM_MAINNET_HOP_ADDRESS = '0xa46A266dCBf199a71532c76967e200994C5A0D6d';
@@ -395,7 +391,7 @@ async function retrieveQuote(tokenAddress, amount) {
     functionName: 'quote',
     args: [
       tokenAddress,
-      DESTINATION_ADDRESS_BYTES32, // Use bytes32 format
+      RECIPIENT_ADDRESS_BYTES32, // Use bytes32 format
       amount,
     ],
   });
@@ -439,12 +435,6 @@ async function unstakeSfrxusd() {
 
 // ============ Main ============
 async function main() {
-  if (DESTINATION_ADDRESS === 'enter-your-recipient-wallet-address-here') {
-    console.error(
-      'Destination address is not set. Please set the DESTINATION_ADDRESS variable in the transfer.js file.',
-    );
-    process.exit(1);
-  }
   const command = process.argv[2];
 
   switch (command) {

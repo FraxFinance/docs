@@ -7,15 +7,15 @@ lang: en-US
 *Real-World Assets that Yield the IORB Rate with Minimal Maturity Risk*
 
 ## Overview
-FRAX V3 utilizes a real-world asset (RWA) strategy when the IORB oracle reports high rates. FRAX V3 only utilizes RWAs that yield very close to the IORB rate with as little duration risk as possible. Thus, only the following assets are considered at this time unless changed by the frxGov process:
+frxUSD reserves and the sfrxUSD IORB/T-Bill strategy use real-world assets (RWAs) that yield very close to the IORB rate with as little duration risk as possible. Only the following assets are considered unless changed by Frax DAO governance:
 
 1) Short-dated United States treasury bills
 2) [Federal Reserve Overnight Repurchase Agreements](https://www.federalreserve.gov/monetarypolicy/standing-overnight-repurchase-agreement-facility.htm)
 3) USD deposited at Federal Reserve Bank master accounts
 4) Select shares of money market mutual funds
 
-FRAX V3 partner custodians primarily concentrate on only the above assets. RWA partners must report the custody, broker, banking, and trust arrangements employed in the course of holding the assets for FRAX V3 no later than monthly.
+Custodians primarily concentrate on only the above assets.
 
-[FIP-277](https://gov.frax.finance/t/fip-277-onboard-finrespbc-as-frax-v3s-offchain-rwa-partner/2492) enshrined FinresPBC as the first RWA partner for FRAX V3. FinresPBC will concentrate on securing “cash equivalent” low risk RWAs and optimize for yielding close to the IORB rate for the sFRAX staking vault.
+Per [FIP-432](https://gov.frax.finance/t/fip-432-transfer-of-compliance-collateral-management-of-frxusd-to-frax-inc/3748), the Frax DAO has delegated reserve management for frxUSD to **Frax Inc**, including managing custodians and reserve composition, coordinating audits and attestations, and overseeing compliance.
 
-Additional RWA partners can be onboarded per governance voting through frxGov.
+Additional custodians can be onboarded through Frax Inc under delegation from the Frax DAO.

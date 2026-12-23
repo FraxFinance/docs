@@ -21,7 +21,7 @@ sfrxUSD is unique in yielding design in that it targets a benchmark-rate strateg
 
 The BYS is the system which allocates all frxUSD staked in the sfrxUSD yield vault to the top yield venue in the current market condition.
 
-If carry-trade yield is higher than DeFi yields, then all frxUSD staked in the yield vault will be allocated to carry-trade strategies. If the carry-trade yield is lesser than DeFi AMO strategies, the frxUSD staked in the yield vault will be allocated to DeFi venues through AMOs. If the highest yield is the IORB/T-Bill rate, then frxUSD staked in the yield vault will be allocated to RWA strategies holding short-dated (>90 days) United States Treasury Bills. Thus as the amount of frxUSD staked in the yield vault increases, the yield strategy will adjust to the best source of yield in current market conditions allowing sfrxUSD holders to earn the highest risk-adjusted yield onchain in nearly all market conditions without having to hold any other yielding USD stablecoin.
+If carry-trade yield is higher than DeFi yields, then all frxUSD staked in the yield vault will be allocated to carry-trade strategies. If the carry-trade yield is lesser than DeFi AMO strategies, the frxUSD staked in the yield vault will be allocated to DeFi venues through AMOs. If the highest yield is the IORB/T-Bill rate, then frxUSD staked in the yield vault will be allocated to RWA strategies holding short-dated (under 90 days) United States Treasury Bills. Thus as the amount of frxUSD staked in the yield vault increases, the yield strategy will adjust to the best source of yield in current market conditions allowing sfrxUSD holders to earn the highest risk-adjusted yield onchain in nearly all market conditions without having to hold any other yielding USD stablecoin.
 
 <figure style={{ textAlign: 'center', marginTop: '20px' }}>
   <img
@@ -44,12 +44,15 @@ If carry-trade yield is higher than DeFi yields, then all frxUSD staked in the y
 <br />
 
 **BYS DeFi venues:**
-  - [Aave](https://aave.com/)
+  - [Aave](https://aave.com/) (including Aave v4 and sGHO)
   - [Curve Finance](https://www.curve.finance/dex/ethereum/pools)
   - [Convex Finance](https://www.convexfinance.com/)
   - [Euler Finance](https://www.euler.finance/)
   - [Fraxlend](https://frax.com/pools?view=fraxlend)
   - [dTrinity lending](https://www.dtrinity.org/)
+  - [Morpho](https://morpho.org/)
+  - [Gearbox](https://gearbox.finance/)
+  - [Royco](https://www.royco.org/)
 <br />
 
 **BYS IORB/T-Bill venues:**
@@ -63,6 +66,16 @@ Users are encouraged to submit additional Blue chip Defi yield strategies for di
 
 
 ### Related Frax DAO Governance Proposals:
+
+*[[FIP-451] Add Royco SLP to sfrxUSD Strategies](https://gov.frax.finance/t/fip-451-add-royco-slp-to-sfrxusd-strategies/3883)*
+
+*[[FIP - 450] Add Gearbox Institutional RWA Market to sfrxUSD Strategies](https://gov.frax.finance/t/fip-450-add-gearbox-institutional-rwa-market-to-sfrxusd-strategies/3884)*
+
+*[[FIP-447] Increase Aave v4 Allocation Cap for sfrxUSD Strategy from 20M to 50M](https://gov.frax.finance/t/fip-447-increase-aave-v4-allocation-cap-for-sfrxusd-strategy-from-20m-to-50m/3850)*
+
+*[[FIP - 444] Add sGHO and USCC to sfrxUSD Strategies](https://gov.frax.finance/t/fip-444-add-sgho-and-uscc-to-sfrxusd-strategies/3846)*
+
+*[[FIP - 443] sfrxUSD New Strategies: Aave v4 & Morpho Vault Integrations](https://gov.frax.finance/t/fip-443-sfrxusd-new-strategies-aave-v4-morpho-vault-integrations/3845)*
 
 *[[FIP - 439] sfrxUSD new strategies](https://snapshot.box/#/s:frax.eth/proposal/0xd78e95a797ed9163bb9d4e51d44935c3b2138397215d4c7ca78e3a54d6d23036)*
 

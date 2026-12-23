@@ -38,7 +38,8 @@ function initialize(
 | Name | Type | Description |
 | --- | --- | --- |
 | `RELAYER_ROLE` | `bytes32` | Role for setting non-deterministic addresses |
-| `GLOBAL_COMPOSE_GAS` | `uint128` | Gas limit for compose calls (`500,000`) |
+| `GLOBAL_COMPOSE_GAS` | `uint128` | Gas limit for compose calls to every chain except Somnia (`500,000`) |
+| `SOMNIA_COMPOSE_GAS` | `uint128` | Gas limit for compose calls to Somnia, EID `30380` (`3,500,000`) |
 
 ## State Variables
 
